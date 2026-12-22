@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffafc"/>
+      <stop offset=".5" stop-color="#fde8ef"/>
+      <stop offset="1" stop-color="#f4b6cb"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="35%" r="60%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="34" y="34" width="1132" height="562" fill="none" stroke="#c2688b" stroke-width="2" opacity=".65"/>
+  <rect x="46" y="46" width="1108" height="538" fill="none" stroke="#c2688b" stroke-width="1" opacity=".35"/>
+
+  <!-- Ornamento superior -->
+  <g transform="translate(600 112)" fill="none" stroke="#c2688b" stroke-width="3" stroke-linecap="round">
+    <path d="M-120 0h70M50 0h70"/>
+    <path d="M0 -18c10 14 20 22 34 26-14 4-24 12-34 26-10-14-20-22-34-26 14-4 24-12 34-26Z" fill="#c2688b" stroke="none"/>
+    <circle cx="-44" cy="0" r="3" fill="#c2688b" stroke="none"/>
+    <circle cx="44" cy="0" r="3" fill="#c2688b" stroke="none"/>
+  </g>
+
+  <text x="600" y="205" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" letter-spacing="14" fill="#7a3152" font-weight="600">MIS XV AÑOS</text>
+  <text x="600" y="382" text-anchor="middle" font-family="'Great Vibes', 'Brush Script MT', cursive" font-size="168" fill="#7a3152">Liliana Sarai</text>
+  <text x="600" y="452" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="34" letter-spacing="6" fill="#a34b70">Vergara Saldivar</text>
+  <text x="600" y="530" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="3" fill="#422936">Sábado 6 de marzo de 2027  ·  6:00 p.m.</text>
+</svg>

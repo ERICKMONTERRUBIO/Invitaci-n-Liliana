@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Escalera iluminada con rosas">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff2f7"/>
+      <stop offset="1" stop-color="#f6c6d7"/>
+    </linearGradient>
+    <radialGradient id="luz" cx="50%" cy="20%" r="55%">
+      <stop offset="0" stop-color="#fffbfc" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fffbfc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="frente" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdeaf1"/>
+      <stop offset="1" stop-color="#efafc6"/>
+    </linearGradient>
+    <linearGradient id="alfombra" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#df85a7"/>
+      <stop offset="1" stop-color="#a94a73"/>
+    </linearGradient>
+    <linearGradient id="oro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbd0de"/>
+      <stop offset="1" stop-color="#b2527a"/>
+    </linearGradient>
+    <radialGradient id="vela" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff4f8"/>
+      <stop offset=".5" stop-color="#f9bdd2" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#f9bdd2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#luz)"/>
+
+  <!-- Arco del fondo -->
+  <path d="M250 430V220a150 150 0 0 1 300 0v210" fill="none" stroke="#c2688b" stroke-width="3" opacity=".4"/>
+
+  <!-- Escalera (7 escalones en perspectiva) -->
+  <g>
+    <!-- Escalón 0 -->
+    <polygon points="250,400 550,400 572,464 228,464" fill="#fff8fb"/>
+    <rect x="228" y="464" width="344" height="64" fill="url(#frente)"/>
+    <!-- 1 -->
+    <polygon points="228,464 572,464 596,528 204,528" fill="#fdeef4"/>
+    <rect x="204" y="528" width="392" height="64" fill="url(#frente)"/>
+    <!-- 2 -->
+    <polygon points="204,528 596,528 620,592 180,592" fill="#fff8fb"/>
+    <rect x="180" y="592" width="440" height="64" fill="url(#frente)"/>
+    <!-- 3 -->
+    <polygon points="180,592 620,592 646,656 154,656" fill="#fdeef4"/>
+    <rect x="154" y="656" width="492" height="64" fill="url(#frente)"/>
+    <!-- 4 -->
+    <polygon points="154,656 646,656 674,720 126,720" fill="#fff8fb"/>
+    <rect x="126" y="720" width="548" height="64" fill="url(#frente)"/>
+    <!-- 5 -->
+    <polygon points="126,720 674,720 702,784 98,784" fill="#fdeef4"/>
+    <rect x="98" y="784" width="604" height="64" fill="url(#frente)"/>
+    <!-- 6 -->
+    <polygon points="98,784 702,784 732,852 68,852" fill="#fff8fb"/>
+    <rect x="68" y="852" width="664" height="66" fill="url(#frente)"/>
+    <!-- Piso -->
+    <rect x="0" y="918" width="800" height="82" fill="#f7c9d9"/>
+    <rect x="0" y="918" width="800" height="3" fill="#c2688b" opacity=".6"/>
+  </g>
+
+  <!-- Alfombra rosa -->
+  <g>
+    <polygon points="348,400 452,400 458,464 342,464" fill="url(#alfombra)"/>
+    <polygon points="342,464 458,464 466,528 334,528" fill="url(#alfombra)"/>
+    <polygon points="334,528 466,528 474,592 326,592" fill="url(#alfombra)"/>
+    <polygon points="326,592 474,592 484,656 316,656" fill="url(#alfombra)"/>
+    <polygon points="316,656 484,656 496,720 304,720" fill="url(#alfombra)"/>
+    <polygon points="304,720 496,720 508,784 292,784" fill="url(#alfombra)"/>
+    <polygon points="292,784 508,784 520,852 280,852" fill="url(#alfombra)"/>
+    <rect x="280" y="852" width="240" height="66" fill="#c9648b"/>
+    <!-- Orillas claras -->
+    <g fill="none" stroke="#fde3ec" stroke-width="3" opacity=".85">
+      <path d="M348 400L280 918M452 400L520 918"/>
+    </g>
+    <rect x="280" y="884" width="240" height="5" fill="#fde3ec" opacity=".55"/>
+  </g>
+
+  <!-- Barandal izquierdo -->
+  <g stroke="url(#oro)" fill="none" stroke-linecap="round">
+    <path d="M246 388L46 900" stroke-width="9"/>
+    <path d="M232 390L36 896" stroke-width="3" opacity=".7"/>
+    <path d="M238 420v70M212 464v70M186 528v70M160 592v70M134 656v70M108 720v70M82 784v70" stroke-width="4.5" opacity=".85"/>
+  </g>
+  <!-- Barandal derecho -->
+  <g stroke="url(#oro)" fill="none" stroke-linecap="round">
+    <path d="M554 388L754 900" stroke-width="9"/>
+    <path d="M568 390L764 896" stroke-width="3" opacity=".7"/>
+    <path d="M562 420v70M588 464v70M614 528v70M640 592v70M666 656v70M692 720v70M718 784v70" stroke-width="4.5" opacity=".85"/>
+  </g>
+
+  <!-- Guirnalda de rosas en el barandal izquierdo -->
+  <g>
+    <ellipse cx="202" cy="500" rx="30" ry="12" transform="rotate(-68 202 500)" fill="#7d8a63"/>
+    <ellipse cx="160" cy="610" rx="30" ry="12" transform="rotate(-68 160 610)" fill="#7d8a63"/>
+    <ellipse cx="118" cy="722" rx="30" ry="12" transform="rotate(-68 118 722)" fill="#7d8a63"/>
+    <circle cx="228" cy="436" r="21" fill="#df85a7"/>
+    <circle cx="204" cy="490" r="17" fill="#fde3ec"/>
+    <circle cx="186" cy="552" r="22" fill="#cf6f95"/>
+    <circle cx="162" cy="614" r="16" fill="#fde3ec"/>
+    <circle cx="140" cy="678" r="21" fill="#df85a7"/>
+    <circle cx="118" cy="740" r="16" fill="#fde3ec"/>
+    <circle cx="98" cy="800" r="19" fill="#cf6f95"/>
+  </g>
+
+  <!-- Velas y luces en los escalones derechos -->
+  <g>
+    <circle cx="540" cy="446" r="24" fill="url(#vela)"/>
+    <rect x="535" y="446" width="10" height="22" rx="3" fill="#fff4f8"/>
+    <ellipse cx="540" cy="442" rx="4" ry="7" fill="#ffe1ec"/>
+
+    <circle cx="580" cy="574" r="24" fill="url(#vela)"/>
+    <rect x="575" y="574" width="10" height="22" rx="3" fill="#fff4f8"/>
+    <ellipse cx="580" cy="570" rx="4" ry="7" fill="#ffe1ec"/>
+
+    <circle cx="632" cy="704" r="26" fill="url(#vela)"/>
+    <rect x="627" y="704" width="10" height="22" rx="3" fill="#fff4f8"/>
+    <ellipse cx="632" cy="700" rx="4" ry="7" fill="#ffe1ec"/>
+
+    <circle cx="668" cy="838" r="28" fill="url(#vela)"/>
+    <rect x="663" y="838" width="10" height="22" rx="3" fill="#fff4f8"/>
+    <ellipse cx="668" cy="834" rx="4" ry="7" fill="#ffe1ec"/>
+  </g>
+
+  <!-- Pétalos en el piso -->
+  <g fill="#df85a7" opacity=".55">
+    <ellipse cx="180" cy="950" rx="22" ry="9" transform="rotate(-18 180 950)"/>
+    <ellipse cx="620" cy="962" rx="20" ry="8" transform="rotate(20 620 962)"/>
+    <ellipse cx="250" cy="978" rx="16" ry="7" transform="rotate(8 250 978)"/>
+  </g>
+
+  <!-- Destellos -->
+  <g fill="#d47a9c">
+    <path d="M400 232l7 20 20 7-20 7-7 20-7-20-20-7 20-7Z"/>
+    <path d="M304 286l5 15 15 5-15 5-5 15-5-15-15-5 15-5Z" opacity=".85"/>
+    <path d="M500 292l5 15 15 5-15 5-5 15-5-15-15-5 15-5Z" opacity=".85"/>
+    <path d="M140 400l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z" opacity=".7"/>
+    <path d="M680 420l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z" opacity=".7"/>
+  </g>
+</svg>
