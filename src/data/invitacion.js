@@ -104,7 +104,7 @@ export const invitacion = {
     // Número de WhatsApp de la persona que recibe las confirmaciones.
     // Formato internacional, solo dígitos (México: 52 + 10 dígitos).
     telefono: '5215537638037',
-    contacto: 'Familia Vergara Saldivar',
+    contacto: 'Yosaira Vergara Saldivar',
   },
 
   // --- Música ---
