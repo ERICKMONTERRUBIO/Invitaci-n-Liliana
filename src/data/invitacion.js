@@ -11,7 +11,7 @@ export const asset = (ruta) => `${import.meta.env.BASE_URL}${ruta.replace(/^\//,
 export const invitacion = {
   // --- Portada ---
   nombre: 'Liliana Sarai',
-  apellido: 'Vergara Saldivar',
+  apellido: 'Álavarez Vergara',
   titulo: 'Mis XV Años',
   frase: 'Hay momentos inolvidables que se comparten con quienes más quiero.',
 
