@@ -103,7 +103,7 @@ export const invitacion = {
     maxAcompanantes: 6,
     // Número de WhatsApp de la persona que recibe las confirmaciones.
     // Formato internacional, solo dígitos (México: 52 + 10 dígitos).
-    telefono: '5215537638037',
+    telefono: '5215542277001',
     contacto: 'Yosaira Vergara Saldivar',
   },
 
