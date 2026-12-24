@@ -66,20 +66,21 @@ export const invitacion = {
       detalle: 'Ceremonia religiosa en la Parroquia de la Natividad de María.',
     },
     {
-      hora: '7:30 p.m.',
+      hora: '7:00 p.m.',
       titulo: 'Recepción',
       detalle: 'Bienvenida y cóctel en casa de la quinceañera.',
     },
     {
       hora: '7:30 p.m.',
-      titulo: 'Vals y pastel',
-      detalle: 'El momento más esperado: el vals de Liliana y el corte del pastel.',
-    },
-    {
-      hora: '9:00 p.m.',
       titulo: 'Cena',
       detalle: 'Cena de celebración en casa, preparada con cariño para compartir en familia.',
     },
+    {
+      hora: '9:00 p.m.',
+      titulo: 'Vals y pastel',
+      detalle: 'El momento más esperado: el vals de Liliana y el corte del pastel.',
+    },
+    
     {
       hora: '10:00 p.m.',
       titulo: '¡A bailar!',
