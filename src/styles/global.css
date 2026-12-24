@@ -429,7 +429,7 @@ button:focus-visible {
   color: var(--ink);
 }
 
-.hero__date span {
+.hero__date-sep {
   margin: 0 0.25em;
   color: var(--rose);
 }
@@ -2045,6 +2045,249 @@ button:focus-visible {
   .music-toggle {
     padding: 0.45rem;
     gap: 0.35rem;
+  }
+}
+
+/* ============================================================
+   TIPOGRAFÍA MÓVIL
+   Agranda textos pequeños y de lectura en celulares para que la
+   invitación sea más cómoda de leer sin cambiar el diseño.
+   ============================================================ */
+@media (max-width: 640px) {
+  /* Botones y etiquetas en mayúsculas */
+  .btn {
+    padding: 0.95rem 1.35rem;
+    font-size: 0.86rem;
+    letter-spacing: 0.1em;
+  }
+
+  .section-title__eyebrow,
+  .countdown__eyebrow,
+  .familia__titulo,
+  .detail-card__title,
+  .programa__titulo,
+  .location__etiqueta {
+    font-size: 0.84rem;
+    letter-spacing: 0.24em;
+  }
+
+  /* Portada */
+  .hero__eyebrow {
+    font-size: 1.18rem;
+    letter-spacing: 0.26em;
+  }
+
+  .hero__date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    font-size: 1.28rem;
+  }
+
+  .hero__date-sep {
+    display: none;
+  }
+
+  .hero__phrase {
+    font-size: 1.2rem;
+  }
+
+  .hero__scroll {
+    font-size: 0.8rem;
+    letter-spacing: 0.24em;
+  }
+
+  /* Cuenta regresiva */
+  .countdown__title {
+    font-size: 2.15rem;
+  }
+
+  .countdown__number {
+    font-size: 2.5rem;
+  }
+
+  .countdown__label {
+    font-size: 0.76rem;
+    letter-spacing: 0.16em;
+  }
+
+  .countdown__message {
+    font-size: 1.32rem;
+  }
+
+  .countdown__date {
+    font-size: 1.18rem;
+  }
+
+  /* Padres y padrinos */
+  .familia__mensaje {
+    font-size: 1.28rem;
+  }
+
+  .familia__nombres li {
+    font-size: 1.45rem;
+  }
+
+  .familia__nota p {
+    font-size: 1.2rem;
+  }
+
+  /* Detalles y programa */
+  .detail-card__main {
+    font-size: 1.42rem;
+  }
+
+  .detail-card__text {
+    font-size: 1.2rem;
+  }
+
+  .detail-card__extra {
+    font-size: 1.25rem;
+  }
+
+  .detail-card__nota {
+    font-size: 0.92rem;
+  }
+
+  .programa__lista {
+    --prog-hora: 78px;
+    --prog-dot: 20px;
+  }
+
+  .programa__hora {
+    font-size: 1.08rem;
+  }
+
+  .programa__nombre {
+    font-size: 1.32rem;
+  }
+
+  .programa__detalle {
+    font-size: 1rem;
+  }
+
+  /* Visor de fotos */
+  .lightbox__caption {
+    font-size: 1.1rem;
+  }
+
+  .lightbox__count {
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+  }
+
+  /* Ubicación */
+  .location__tab {
+    gap: 0.4rem;
+    padding: 0.8rem 0.95rem;
+    font-size: 0.84rem;
+    letter-spacing: 0.08em;
+  }
+
+  .location__nombre {
+    font-size: 1.74rem;
+  }
+
+  .location__direccion {
+    font-size: 1.24rem;
+  }
+
+  .location__hora {
+    font-size: 1.25rem;
+  }
+
+  .location__status {
+    font-size: 0.88rem;
+  }
+
+  .location__map .leaflet-control-attribution {
+    font-size: 0.72rem;
+  }
+
+  /* Confirmación de asistencia */
+  .rsvp__intro {
+    font-size: 1.24rem;
+  }
+
+  .field > label,
+  .field > legend {
+    font-size: 0.84rem;
+    letter-spacing: 0.12em;
+  }
+
+  .field input[type='text'],
+  .field select,
+  .field textarea {
+    font-size: 1.02rem;
+  }
+
+  .field__error {
+    font-size: 0.92rem;
+  }
+
+  .rsvp__option {
+    font-size: 1rem;
+  }
+
+  .rsvp__aviso {
+    font-size: 0.96rem;
+  }
+
+  .rsvp__gracias-titulo {
+    font-size: 1.9rem;
+  }
+
+  .rsvp__gracias-texto {
+    font-size: 1.24rem;
+  }
+
+  .rsvp__resumen p {
+    font-size: 0.98rem;
+  }
+
+  .rsvp__nota {
+    font-size: 0.9rem;
+  }
+
+  /* Pie de página */
+  .footer__gracias {
+    font-size: 1.2rem;
+  }
+
+  .footer__status {
+    font-size: 0.88rem;
+  }
+
+  .footer__contacto {
+    font-size: 1.2rem;
+  }
+
+  .footer__fecha {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    line-height: 1.9;
+  }
+}
+
+/* Ajuste fino para pantallas muy angostas (320–380 px): mantiene
+   los textos grandes sin que botones ni pestañas desborden. */
+@media (max-width: 380px) {
+  .btn {
+    padding: 0.95rem 1rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+  }
+
+  .location__tab {
+    gap: 0.32rem;
+    padding: 0.78rem 0.7rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+
+  .footer__fecha {
+    letter-spacing: 0.08em;
   }
 }
 

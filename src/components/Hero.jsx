@@ -42,7 +42,8 @@ export default function Hero() {
         <Divider className="hero__divider" />
 
         <p className="hero__date">
-          {invitacion.fechaTexto} <span aria-hidden="true">·</span> {invitacion.horaTexto}
+          {invitacion.fechaTexto} <span className="hero__date-sep" aria-hidden="true">·</span>{' '}
+          <span className="hero__date-hora">{invitacion.horaTexto}</span>
         </p>
         <p className="hero__phrase">{invitacion.frase}</p>
 
