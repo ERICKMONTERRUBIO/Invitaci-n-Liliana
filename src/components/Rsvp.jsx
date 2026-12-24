@@ -216,7 +216,7 @@ export default function Rsvp() {
                 </div>
               )}
 
-              {form.asistencia === 'si' && (
+              {/* {form.asistencia === 'si' && (
                 <div className="field">
                   <label htmlFor="rsvp-restricciones">Restricciones alimentarias (opcional)</label>
                   <input
@@ -228,7 +228,7 @@ export default function Rsvp() {
                     placeholder="Ej. vegetariano, sin gluten, alergia a los mariscos…"
                   />
                 </div>
-              )}
+              )} */}
 
               <div className="field">
                 <label htmlFor="rsvp-mensaje">Dedicatoria para la quinceañera (opcional)</label>

@@ -30,12 +30,13 @@ export const invitacion = {
   // --- Ubicaciones ---
   // Cada ubicación aparece como tarjeta en «Detalles» y como pestaña en «Ubicación».
   // `horaTexto` es opcional: si lo omites, la tarjeta solo muestra nombre y dirección.
-  // `coordenadas` es opcional: si agregas { lat, lng }, el mapa y «Cómo llegar»
-  // apuntan a ese punto exacto en lugar de buscar por nombre y dirección.
+  // `coordenadas` es opcional: con { lat, lng } el mapa (Leaflet + OpenStreetMap)
+  // y «Cómo llegar» (Google Maps) apuntan a ese punto exacto.
   ceremonia: {
     titulo: 'Ceremonia',
     nombre: 'Parroquia de la Natividad de María',
     direccion: 'México 85 Manzana 008, Sta Maria Chiconautla, 55066, Ecatepec de Morelos',
+    coordenadas: { lat: 19.6298048, lng: -98.9979211 },
     horaTexto: '6:00 p.m.',
   },
   recepcion: {
@@ -87,14 +88,15 @@ export const invitacion = {
   ],
 
   // --- Galería ---
-  // Coloca tus fotos en public/galeria/ y actualiza las rutas y textos alternativos.
+  // Fotos en public/galeria/ (JPG verticales 4:5, p. ej. 1200×1500 px).
+  // `alt` se usa como texto alternativo y como pie de foto en el visor ampliado.
   galeria: [
-    { src: 'galeria/foto-1.svg', alt: 'Ilustración de un vestido de gala color rosa pastel' },
-    { src: 'galeria/foto-2.svg', alt: 'Ilustración de un ramo de rosas rosa pastel y blancas' },
-    { src: 'galeria/foto-3.svg', alt: 'Ilustración de un pastel de tres pisos con flores rosas' },
-    { src: 'galeria/foto-4.svg', alt: 'Ilustración de un salón decorado con luces rosas' },
-    { src: 'galeria/foto-5.svg', alt: 'Ilustración de una tiara rosa con perlas' },
-    { src: 'galeria/foto-6.svg', alt: 'Ilustración de una escalera iluminada con rosas' },
+    { src: 'galeria/foto_01_familia.jpg', alt: 'Liliana bebé junto a sus papás' },
+    { src: 'galeria/foto_02_disfraz.jpg', alt: 'Liliana bebé disfrazada de Minnie Mouse' },
+    { src: 'galeria/foto_03_vestido_amarillo.jpg', alt: 'Liliana de pequeña con un vestido amarillo' },
+    { src: 'galeria/foto_04_caballito.jpg', alt: 'Liliana jugando en un caballito inflable' },
+    { src: 'galeria/foto_05_cumpleanos.jpg', alt: 'Liliana en su cumpleaños con un pastel de Minnie Mouse' },
+    { src: 'galeria/foto_06_retrato.jpg', alt: 'Liliana con lentes y una sonrisa divertida' },
   ],
 
   // --- Confirmación de asistencia (RSVP) ---
@@ -138,24 +140,23 @@ export const ubicaciones = [
   { clave: 'recepcion', ...invitacion.recepcion },
 ].filter((ubicacion) => ubicacion && ubicacion.nombre)
 
-/** Coordenadas como texto «lat,lng» si la ubicación las tiene definidas. */
-const textoCoordenadas = (ubicacion) => {
-  const coordenadas = ubicacion.coordenadas
-  if (!coordenadas) return ''
+/** Coordenadas válidas de una ubicación, o null si no están definidas. */
+export const coordenadasUbicacion = (ubicacion) => {
+  const coordenadas = ubicacion?.coordenadas
+  if (!coordenadas) return null
   const { lat, lng } = coordenadas
-  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return ''
-  return `${lat},${lng}`
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null
+  return { lat, lng }
 }
 
 // Si hay coordenadas se usan para el mapa; si no, se busca por nombre y dirección.
-const consultaMapa = (ubicacion) =>
-  textoCoordenadas(ubicacion) ||
-  [ubicacion.nombre, ubicacion.direccion].filter(Boolean).join(', ')
+const consultaMapa = (ubicacion) => {
+  const coordenadas = coordenadasUbicacion(ubicacion)
+  return coordenadas
+    ? `${coordenadas.lat},${coordenadas.lng}`
+    : [ubicacion.nombre, ubicacion.direccion].filter(Boolean).join(', ')
+}
 
 /** Enlace de búsqueda en Google Maps para una ubicación. */
 export const mapaUrl = (ubicacion) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(consultaMapa(ubicacion))}`
-
-/** URL del mapa embebido de una ubicación (no requiere clave de API). */
-export const mapaEmbedUrl = (ubicacion) =>
-  `https://www.google.com/maps?q=${encodeURIComponent(consultaMapa(ubicacion))}&output=embed`

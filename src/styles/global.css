@@ -1338,23 +1338,96 @@ button:focus-visible {
   box-shadow: var(--shadow-soft);
 }
 
-.location__map-marco {
+.location__map-canvas {
   position: absolute;
   inset: 8px;
+  z-index: 0;
+  isolation: isolate;
   overflow: hidden;
   border-radius: 3px;
   background: var(--cream);
 }
 
-.location__map-marco iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
+.location__map-aviso {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 390px;
+  margin: 0;
+  padding: 2rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Mapa Leaflet con estética rosa pastel */
+.location__map .leaflet-container {
+  font-family: var(--font-sans);
+  background: #f6e5ec;
+}
+
+.location__map .leaflet-tile-pane {
+  filter: saturate(0.88) sepia(0.08) brightness(1.02);
+}
+
+.location__map .leaflet-control-zoom {
+  overflow: hidden;
+  border: 1px solid rgba(194, 104, 139, 0.42);
+  border-radius: 8px;
+  box-shadow: 0 12px 26px -16px rgba(91, 38, 64, 0.5);
+}
+
+.location__map .leaflet-control-zoom a {
+  width: 34px;
+  height: 34px;
+  border-radius: 0;
+  border-color: rgba(194, 104, 139, 0.28);
+  background: var(--white);
+  color: var(--berry-dark);
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.location__map .leaflet-control-zoom a:hover {
+  background: var(--pink-light);
+  color: var(--berry-deep);
+}
+
+.location__map .leaflet-control-zoom a:focus-visible {
+  outline: 2px solid var(--rose-dark);
+  outline-offset: -3px;
+}
+
+.location__map .leaflet-control-attribution {
+  padding: 0.18rem 0.5rem;
+  border-top-left-radius: 6px;
+  background: rgba(255, 252, 253, 0.88);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+}
+
+.location__map .leaflet-control-attribution a {
+  color: var(--rose-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.location__pin {
+  border: 0;
+  background: transparent;
+  filter: drop-shadow(0 6px 8px rgba(91, 38, 64, 0.35));
+}
+
+.location__pin svg {
   display: block;
   width: 100%;
   height: 100%;
-  border: 0;
-  filter: saturate(0.9) sepia(0.08);
 }
 
 .location__info {
@@ -1443,6 +1516,10 @@ button:focus-visible {
   .location__map {
     min-height: 0;
     height: clamp(300px, 56vw, 380px);
+  }
+
+  .location__map-aviso {
+    min-height: 0;
   }
 }
 

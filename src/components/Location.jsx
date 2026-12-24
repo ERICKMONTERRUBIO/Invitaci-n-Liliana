@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
-import { mapaEmbedUrl, mapaUrl, ubicaciones } from '../data/invitacion.js'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import L from 'leaflet'
+import { coordenadasUbicacion, mapaUrl, ubicaciones } from '../data/invitacion.js'
 import Reveal from './Reveal.jsx'
 import { SectionTitle } from './Ornaments.jsx'
 import { IconCheck, IconClock, IconCopy, iconoUbicacion } from './Icons.jsx'
@@ -29,62 +30,83 @@ const copiarTexto = async (texto) => {
   }
 }
 
+const PIN_MAPA = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 62" aria-hidden="true" focusable="false">
+  <path d="M24 2C12.4 2 3 11.4 3 23c0 15.8 21 37 21 37s21-21.2 21-37C45 11.4 35.6 2 24 2Z" fill="#c2688b" stroke="#fff6f9" stroke-width="2.5"/>
+  <circle cx="24" cy="23" r="10.5" fill="#fde8ef"/>
+  <path d="M24 28.8c-4.8-3.2-7-5.9-7-8.6 0-2.1 1.6-3.7 3.6-3.7 1.4 0 2.7.7 3.4 1.9.7-1.2 2-1.9 3.4-1.9 2 0 3.6 1.6 3.6 3.7 0 2.7-2.2 5.4-7 8.6Z" fill="#c2688b"/>
+</svg>`
+
 /**
- * En la emulación de dispositivos de Chrome (DevTools con una densidad de
- * pantalla distinta de 1), los iframes de otro origen —como Google Maps— se
- * dibujan a una fracción de su tamaño. Una sonda sandbox (origen opaco, igual
- * que el mapa) permite medir esa reducción y compensarla. En dispositivos
- * reales el factor medido es 1.
+ * Mapa interactivo con Leaflet y teselas de OpenStreetMap.
+ * Se renderiza sin iframes de otro origen, así que se adapta igual en
+ * escritorio, móvil y en la emulación de dispositivos de Chrome DevTools.
  */
-function useCompensacionMapa() {
-  const [factor, setFactor] = useState(1)
+function MapaUbicacion({ ubicacion }) {
+  const contenedorRef = useRef(null)
+  const coordenadas = useMemo(() => coordenadasUbicacion(ubicacion), [ubicacion])
 
   useEffect(() => {
-    let sonda = null
-    let temporizador = 0
-    let cancelado = false
-    const token = `mapa-${Date.now()}-${Math.random().toString(36).slice(2)}`
+    const contenedor = contenedorRef.current
+    if (!contenedor || !coordenadas) return undefined
 
-    const alRecibir = (event) => {
-      if (event.source !== sonda?.contentWindow) return
-      const datos = event.data
-      if (!datos || datos.tipo !== 'viewport-mapa' || datos.token !== token) return
-      const anchoEsperado = sonda.clientWidth
-      const altoEsperado = sonda.clientHeight
-      const rx = datos.ancho > 0 ? anchoEsperado / datos.ancho : 1
-      const ry = datos.alto > 0 ? altoEsperado / datos.alto : 1
-      const medido = (rx + ry) / 2
-      window.__mapaDebug = { recibido: event.data, esperado: [anchoEsperado, altoEsperado], rx, ry, medido, cancelado }
-      if (!cancelado && medido > 1.01) setFactor(medido)
-      limpiar()
+    const mapa = L.map(contenedor, {
+      center: [coordenadas.lat, coordenadas.lng],
+      zoom: 16,
+      scrollWheelZoom: false,
+      attributionControl: false,
+    })
+
+    L.control.attribution({ prefix: false }).addTo(mapa)
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
+    }).addTo(mapa)
+
+    const pin = L.divIcon({
+      className: 'location__pin',
+      html: PIN_MAPA,
+      iconSize: [40, 52],
+      iconAnchor: [20, 50],
+    })
+    L.marker([coordenadas.lat, coordenadas.lng], {
+      icon: pin,
+      title: ubicacion.nombre,
+      alt: `Ubicación de ${ubicacion.nombre}`,
+    }).addTo(mapa)
+
+    // Mantiene las teselas y el marcador centrados cuando cambia el contenedor.
+    const invalidar = () => mapa.invalidateSize()
+    let observador
+    if (typeof ResizeObserver !== 'undefined') {
+      observador = new ResizeObserver(invalidar)
+      observador.observe(contenedor)
     }
-
-    const limpiar = () => {
-      window.removeEventListener('message', alRecibir)
-      window.clearTimeout(temporizador)
-      if (sonda) sonda.remove()
-    }
-
-    sonda = document.createElement('iframe')
-    sonda.setAttribute('aria-hidden', 'true')
-    sonda.setAttribute('tabindex', '-1')
-    sonda.setAttribute('sandbox', 'allow-scripts')
-    sonda.style.cssText =
-      'position:fixed;left:-10000px;top:0;width:320px;height:200px;border:0;opacity:0;pointer-events:none;'
-    const codigo = `addEventListener('load',()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>parent.postMessage({tipo:'viewport-mapa',token:${JSON.stringify(token)},ancho:innerWidth,alto:innerHeight},'*'),80)))})`
-    sonda.srcdoc = `<!doctype html><html><body><script>${codigo}<\/script></body></html>`
-
-    window.addEventListener('message', alRecibir)
-    temporizador = window.setTimeout(limpiar, 1500)
-    document.body.appendChild(sonda)
+    window.addEventListener('resize', invalidar)
+    const temporizador = window.setTimeout(invalidar, 350)
 
     return () => {
-      cancelado = true
-      limpiar()
+      window.clearTimeout(temporizador)
+      window.removeEventListener('resize', invalidar)
+      observador?.disconnect()
+      mapa.remove()
     }
-  }, [])
+  }, [coordenadas, ubicacion])
 
-  return factor
+  if (!coordenadas) {
+    return <p className="location__map-aviso">El mapa no está disponible para esta ubicación.</p>
+  }
+
+  return (
+    <div
+      ref={contenedorRef}
+      className="location__map-canvas"
+      role="region"
+      aria-label={`Mapa interactivo de ${ubicacion.nombre}`}
+    />
+  )
 }
 
 /** Ubicación con pestañas para alternar entre Ceremonia y Recepción. */
@@ -93,40 +115,8 @@ export default function Location() {
   const [estado, setEstado] = useState('') // '' | 'copiado' | 'error'
   const timerRef = useRef(null)
   const tabsRef = useRef([])
-  const marcoMapaRef = useRef(null)
-  const iframeMapaRef = useRef(null)
-  const factorMapa = useCompensacionMapa()
 
   useEffect(() => () => window.clearTimeout(timerRef.current), [])
-
-  const claveUbicacion = ubicaciones.find((item) => item.clave === activa)?.clave ?? ubicaciones[0]?.clave ?? ''
-
-  // Ajusta el iframe del mapa cuando la sonda detecta la reducción de tamaño.
-  useEffect(() => {
-    const marco = marcoMapaRef.current
-    const iframe = iframeMapaRef.current
-    if (!marco || !iframe) return undefined
-
-    const ajustar = () => {
-      window.__mapaAjuste = { factorMapa, marco: [marco.clientWidth, marco.clientHeight], antes: iframe.style.width }
-      if (factorMapa <= 1.01) {
-        iframe.style.width = ''
-        iframe.style.height = ''
-        return
-      }
-      iframe.style.width = `${marco.clientWidth * factorMapa}px`
-      iframe.style.height = `${marco.clientHeight * factorMapa}px`
-    }
-
-    ajustar()
-    if (typeof ResizeObserver === 'undefined') {
-      window.addEventListener('resize', ajustar)
-      return () => window.removeEventListener('resize', ajustar)
-    }
-    const observador = new ResizeObserver(ajustar)
-    observador.observe(marco)
-    return () => observador.disconnect()
-  }, [factorMapa, claveUbicacion])
 
   if (ubicaciones.length === 0) return null
 
@@ -211,17 +201,7 @@ export default function Location() {
           aria-labelledby={`ubicacion-tab-${ubicacion.clave}`}
         >
           <Reveal className="location__map">
-            <div className="location__map-marco" ref={marcoMapaRef}>
-              <iframe
-                ref={iframeMapaRef}
-                key={ubicacion.clave}
-                title={`Mapa de ${ubicacion.nombre}`}
-                src={mapaEmbedUrl(ubicacion)}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-            </div>
+            <MapaUbicacion key={ubicacion.clave} ubicacion={ubicacion} />
           </Reveal>
 
           <Reveal delay={140} className="location__info">
